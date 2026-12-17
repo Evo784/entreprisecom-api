@@ -1,0 +1,37 @@
+{
+  "realm": "entreprisecom",
+  "enabled": true,
+  "sslRequired": "none",
+  "clients": [
+    {
+      "clientId": "entreprisecom-client",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "entreprisecom-secret",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "entreprisecom-api",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "etudiant",
+      "enabled": true,
+      "email": "etudiant@test.fr",
+      "emailVerified": true,
+      "firstName": "Etudiant",
+      "lastName": "Test",
+      "credentials": [{ "type": "password", "value": "etudiant" }]
+    }
+  ]
+}

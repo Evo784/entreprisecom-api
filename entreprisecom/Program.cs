@@ -8,6 +8,15 @@ builder.Services.AddMySqlDataSource(
     builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings:Default is missing."));
 
+builder.Services.AddAuthentication("Bearer")
+    .AddJwtBearer(options =>
+    {
+        options.Authority = builder.Configuration["Keycloak:Authority"];
+        options.Audience = "entreprisecom-api";
+        options.RequireHttpsMetadata = false;
+    });
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -16,6 +25,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Entreprise.com API"));
 }
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

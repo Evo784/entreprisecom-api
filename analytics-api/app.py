@@ -1,9 +1,21 @@
 import os
+import jwt
 import pymysql
-from flask import Flask
+from flask import Flask, request
 import pandas as pd
 
 app = Flask(__name__)
+
+jwks_client = jwt.PyJWKClient("http://keycloak:8080/realms/entreprisecom/protocol/openid-connect/certs")
+
+def token_valide():
+    token = request.headers.get("Authorization", "").replace("Bearer ", "")
+    try:
+        key = jwks_client.get_signing_key_from_jwt(token)
+        jwt.decode(token, key.key, algorithms=["RS256"], audience="entreprisecom-api")
+        return True
+    except Exception:
+        return False
 
 def get_connection():
     return pymysql.connect(
@@ -29,6 +41,8 @@ def count_by_activity():
 
 @app.get("/api/statistiques/activites")
 def activity_statistics():
+    if not token_valide():
+        return {"erreur": "non autorise"}, 401
     counts = count_by_activity()
     return counts.to_dict()
 
@@ -48,6 +62,8 @@ def count_by_creation_year():
 
 @app.get("/api/statistiques/annees-creation")
 def creation_year_statistics():
+    if not token_valide():
+        return {"erreur": "non autorise"}, 401
     counts = count_by_creation_year()
     return counts.to_dict()
 

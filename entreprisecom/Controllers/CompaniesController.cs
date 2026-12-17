@@ -1,10 +1,12 @@
 using entreprisecom.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
 
 namespace entreprisecom.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/entreprises")]
 public sealed class CompaniesController(MySqlDataSource dataSource) : ControllerBase
 {
